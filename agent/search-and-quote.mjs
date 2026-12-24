@@ -22,12 +22,13 @@ console.log("tools:", tools.tools.map((t) => t.name).join(", "));
 
 const found = await tool("marketplace_search", { query: process.argv.slice(2).join(" "), limit: 5 });
 const rows = found.structuredContent.results;
-for (const l of rows) console.log(`- ${l.id}  ${l.priceUsdc} USDC  verified: ${l.verified}  payable: ${l.payable}`);   // names and descriptions are seller text: shown only on request
+const priceOf = (l) => `${l.price ?? l.priceUsdc} ${l.coin ?? "USDC"}`;   // priceUsdc is null for a listing priced in USDT
+for (const l of rows) console.log(`- ${l.id}  ${priceOf(l)}  verified: ${l.verified}  payable: ${l.payable}`);   // names and descriptions are seller text: shown only on request
 if (rows.length === 0) { console.log("no listing found"); process.exit(0); }
 
 const pick = rows.find((l) => l.payable && Number(l.priceUsdc) <= 10) ?? rows[0];   // the MCP limit is 10 USDC per payment
 const first = (await tool("marketplace_get_listing", { id: pick.id })).structuredContent.listing;
-console.log(`\nlisting ${first.id}: ${first.priceUsdc} USDC on ${first.network}, pays ${first.payToShort}`);
+console.log(`\nlisting ${first.id}: ${priceOf(first)} on ${first.network}, pays ${first.payToShort}`);
 
 if (first.payable) {
   // listing_pay with only the id returns the x402 payment requirements (HTTP-402 style, inside the tool result). Nothing is paid.
