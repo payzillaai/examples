@@ -9,7 +9,7 @@ You need: a web service on an https address, and a Solana wallet you control. No
 5. Fund your receiving wallet once: send 0.01 USDC to it from another wallet, so it can receive USDC. Payments are refused until then.
 6. In your server, for a call without payment: ask Payzilla for a payment with the service id and answer `402` with the challenge (in the body, and base64 in a `PAYMENT-REQUIRED` header).
 7. When the buyer retries with a `PAYMENT-SIGNATURE` header: verify and settle it with Payzilla (`POST /verify`, `POST /settle`, header `x-api-key`). Serve the result only when `/settle` returns `success: true` with a transaction signature. On `settlement_pending`, answer 402 with `Retry-After`.
-8. Optional: tick "List in the registry" (Marketplace, labelled Unverified) and "Allow a pay link" (a person can pay from a Payzilla page).
+8. Optional: tick "List in the Marketplace" (labelled Unverified) and "Allow a pay link" (a person can pay from a Payzilla page).
 
 API reference: https://payzilla.ai/developers/ (base address `https://api-mainnet.payzilla.ai`).
 
