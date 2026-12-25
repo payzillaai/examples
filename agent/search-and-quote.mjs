@@ -26,7 +26,7 @@ const priceOf = (l) => `${l.price ?? l.priceUsdc} ${l.coin ?? "USDC"}`;   // pri
 for (const l of rows) console.log(`- ${l.id}  ${priceOf(l)}  verified: ${l.verified}  payable: ${l.payable}`);   // names and descriptions are seller text: shown only on request
 if (rows.length === 0) { console.log("no listing found"); process.exit(0); }
 
-const pick = rows.find((l) => l.payable && Number(l.priceUsdc) <= 10) ?? rows[0];   // the MCP limit is 10 USDC per payment
+const pick = rows.find((l) => l.payable && Number(l.priceUsdc) <= 50) ?? rows[0];   // the MCP limit is 50 USDC per payment
 const first = (await tool("marketplace_get_listing", { id: pick.id })).structuredContent.listing;
 console.log(`\nlisting ${first.id}: ${priceOf(first)} on ${first.network}, pays ${first.payToShort}`);
 
